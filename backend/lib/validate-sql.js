@@ -1,4 +1,4 @@
-import { Parser } from 'node-sql-parser';
+import NodeSQLParser from 'node-sql-parser';
 
 const BLOCKED_WORDS = [
   'ATTACH', 'COPY', 'INSTALL', 'LOAD', 'PRAGMA', 'EXPORT', 'IMPORT', 'CALL', 'SET',
@@ -9,7 +9,7 @@ const BLOCKED_FUNCTIONS = [
   'read_csv', 'read_csv_auto', 'read_parquet', 'read_json', 'glob', 'parquet_scan',
 ];
 
-const parser = new Parser();
+const parser = new NodeSQLParser.Parser();
 
 function stripTrailingSemicolon(sql) {
   let s = sql.trim();
